@@ -14,7 +14,7 @@ export const BRIDGE_GROUP = {
         {
           t: 'callout',
           title: 'Direct Download (Pre-Store)',
-          v: 'Download **[cos-bridge.zip](https://github.com/pratapP3453S/cos-extensions/releases/latest/download/cos-bridge.zip)** directly from GitHub Releases. Its `manifest.json` includes a fixed public key so every install shares the exact same Extension ID: `kppjoaojpibckkigimhkiilgamedggce`.',
+          v: '**[Click here to download](https://github.com/pratapP3453S/cos-extensions/releases/latest/download/cos-bridge.zip)** the latest ContextOS Bridge extension (Chrome / Edge). Fixed Extension ID: `kppjoaojpibckkigimhkiilgamedggce`.',
         },
         { t: 'h2', v: 'Install the extension (1 minute)' },
         {
