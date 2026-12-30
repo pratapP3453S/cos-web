@@ -1,0 +1,230 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ContextOS Bridge API",
+    "version": "0.1.11",
+    "description": "Strictly loopback-only (127.0.0.1), bearer-authenticated, read-only HTTP gateway over a local ContextOS (.cos) repository for the Chrome/Edge extension and custom AI clients."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:4817",
+      "description": "Local ContextOS Bridge"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "256-bit token printed by `cos bridge` (stored at .cos/bridge.token with 0600 permissions)."
+      }
+    }
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health check",
+        "description": "Minimal unauthenticated health check. Exposes no source code or file paths.",
+        "responses": {
+          "200": {
+            "description": "Bridge is online",
+            "content": {
+              "application/json": {
+                "example": { "ok": true, "version": "0.1.11", "project": "contextos", "branch": "main", "head_sha": "554ca15" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "summary": "OpenAPI 3.1 specification",
+        "description": "Returns this machine-readable OpenAPI JSON document.",
+        "responses": { "200": { "description": "OpenAPI JSON" } }
+      }
+    },
+    "/docs": {
+      "get": {
+        "summary": "Interactive API documentation",
+        "description": "Self-contained offline Swagger-style endpoint explorer for the local bridge.",
+        "responses": { "200": { "description": "HTML documentation page" } }
+      }
+    },
+    "/v1/status": {
+      "get": {
+        "summary": "Repository & memory status",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Index counts and active branch summary",
+            "content": {
+              "application/json": {
+                "example": {
+                  "project": "contextos",
+                  "branch": "main",
+                  "head_sha": "554ca15",
+                  "files": 142,
+                  "symbols": 1184,
+                  "edges": 3420,
+                  "adrs": 6,
+                  "rejected": 2,
+                  "commit_intents": 18,
+                  "wiki_docs": 4,
+                  "token_budget": 8000
+                }
+              }
+            }
+          },
+          "401": { "description": "Missing or invalid Bearer token" }
+        }
+      }
+    },
+    "/v1/context": {
+      "post": {
+        "summary": "Build budgeted context pack",
+        "description": "Returns Project Briefing + [AVOID] rejected lessons + contract-first trimmed code map (or snippets when include_code=true) with bounded recent-diff boosting.",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["query"],
+                "properties": {
+                  "query": { "type": "string", "example": "fix JWT validation" },
+                  "budget": { "type": "integer", "default": 4000, "maximum": 32000 },
+                  "include_code": { "type": "boolean", "default": false }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Compiled prompt and token savings metadata",
+            "content": {
+              "application/json": {
+                "example": {
+                  "prompt": "## Task\nfix JWT validation...",
+                  "used_tokens": 920,
+                  "budget": 4000,
+                  "baseline_tokens": 5800,
+                  "saved_pct": 84.1,
+                  "touched_files": 3,
+                  "anchors": ["auth.ValidateToken"],
+                  "mode": "map"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/blast-radius": {
+      "post": {
+        "summary": "Dependency blast radius",
+        "description": "Resolves a file path or symbol name and returns upstream callers and affected files via BFS.",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["target"],
+                "properties": {
+                  "target": { "type": "string", "example": "internal/auth/jwt.go" },
+                  "depth": { "type": "integer", "default": 3, "maximum": 6 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Affected symbols and/or files" },
+          "404": { "description": "Target not found in index" }
+        }
+      }
+    },
+    "/v1/why": {
+      "post": {
+        "summary": "Commit timeline & institutional memory",
+        "description": "Returns recent commits, ADRs, commit intents, and [AVOID] rejected lessons for a file.",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["target"],
+                "properties": {
+                  "target": { "type": "string", "example": "internal/store/db.go" },
+                  "limit": { "type": "integer", "default": 10, "maximum": 30 }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Commits and active memory notes" } }
+      }
+    },
+    "/v1/search": {
+      "post": {
+        "summary": "Search symbols and memory",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["query"],
+                "properties": {
+                  "query": { "type": "string", "example": "ValidateToken" },
+                  "scope": { "type": "string", "enum": ["all", "symbols", "memory"], "default": "all" },
+                  "limit": { "type": "integer", "default": 15, "maximum": 50 }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Matching symbols and memory notes" } }
+      }
+    },
+    "/v1/verify": {
+      "post": {
+        "summary": "Verify unified diff in memory",
+        "description": "Runs Tree-sitter syntax, local import, optional type-check, and Markdown doc-link gates without writing to disk.",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["diff"],
+                "properties": {
+                  "diff": { "type": "string" },
+                  "run_typecheck": { "type": "boolean", "default": false }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verification report",
+            "content": {
+              "application/json": {
+                "example": { "passed": true, "issues": [] }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
