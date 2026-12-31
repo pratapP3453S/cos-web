@@ -9,7 +9,7 @@ export const BRIDGE_GROUP = {
       blocks: [
         {
           t: 'p',
-          v: 'The **ContextOS Bridge** Chrome/Edge extension plugs your local `.cos` index straight into **ChatGPT**, **Gemini**, and **Claude Web**. It supports two secure modes: **Direct (Native Messaging)** with no background server or token, and the optional **HTTP Bridge** (`cos bridge`).',
+          v: 'The **ContextOS Bridge** Chrome/Edge extension (**v0.2.1**) plugs your local or remote GitHub `.cos` context straight into **9 built-in AI sites** (ChatGPT, Claude, Gemini, DeepSeek, Perplexity, Grok, Copilot, Qwen, Poe) plus any **custom AI domain**. It supports **Direct (Native Messaging)**, **HTTP Bridge** (`cos bridge`), and **Remote (GitHub)** modes.',
         },
         {
           t: 'callout',
@@ -41,6 +41,15 @@ export const BRIDGE_GROUP = {
             'Run **`cos bridge`** inside your repo and copy the printed **Bearer token**.',
             'In the extension popup, pick **HTTP Bridge**, paste the token, and click **Add & Activate**.',
             'Great for custom scripts, non-Chrome browsers, and viewing the live OpenAPI explorer at **`http://127.0.0.1:4817/docs`**.',
+          ],
+        },
+        { t: 'h2', v: 'Option C — Remote (GitHub) mode & safe PRs' },
+        {
+          t: 'list',
+          v: [
+            'Switch Scope to **Remote** in the popup and enter any GitHub repo (`owner/repo` or URL) containing `.cos/wiki/`.',
+            'Public repos need **no token**; private repos and applying AI diffs require a Fine-grained GitHub PAT.',
+            'Hover the floating **`cos`** logo to open the vertical dock: **Inject `.cos` Context**, **Apply Diff to GitHub PR** (safe new branch by default), **Open in `vscode.dev`**, and **Clear Context**.',
           ],
         },
         { t: 'h2', v: 'Daily use & multi-project switcher' },

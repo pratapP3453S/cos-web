@@ -70,7 +70,7 @@ export const REFERENCE_GROUP = {
             ['`cos orchestrate <query> [--compare]`', 'Open 3-pane parallel lane merge view'],
             ['`cos providers [--json]`', 'Manage multi-key OS keyring profiles'],
             ['`cos update`', 'Download, SHA256-verify, and cleanly install the latest release'],
-            ['`cos mcp` / `cos mcp install --global`', 'Run stdio MCP server (auto-detects `.cos/` when `--repo` is omitted) or install host configs'],
+            ['`cos mcp` / `cos mcp install --global`', 'Run stdio MCP server (12 tools + `/cos_bootstrap`, `/cos_sync_wiki`, `/cos_handoff`, `/cos_resume_web`) or install host configs'],
             ['`cos bridge [--port 4817] [--rotate-token]`', 'Run loopback-only HTTP gateway + `/docs` OpenAPI explorer for the browser extension'],
             ['`cos hooks [install|status|uninstall]`', 'Auto-sync `.cos` and wiki on `git pull`, checkout, and commit'],
           ],
@@ -148,7 +148,7 @@ export const REFERENCE_GROUP = {
         { t: 'h2', v: 'Automated GitHub Releases' },
         {
           t: 'p',
-          v: 'Pushing any `v*` tag (e.g., `git tag v0.1.12 && git push origin main --tags`) triggers `.github/workflows/release.yml`, building native CGO binaries on **Windows, Linux, and macOS** runners with SHA256 checksums and publishing them to GitHub Releases.',
+          v: 'Pushing any `v*` tag (e.g., `git tag v0.1.14 && git push origin main --tags`) triggers `.github/workflows/release.yml`, building native CGO binaries on **Windows, Linux, and macOS** runners with SHA256 checksums and publishing them to GitHub Releases.',
         },
       ],
     },
