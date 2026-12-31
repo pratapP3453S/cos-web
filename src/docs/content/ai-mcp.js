@@ -243,10 +243,23 @@ export const MCP_GROUP = {
         {
           t: 'list',
           v: [
+            '`/cos` — Smart check (sync status, update available, bootstrap, stale wiki) + task guide.',
+            '`/cos-web` — List saved browser-extension web AI chats and resume the one you pick.',
             '`/cos_bootstrap` — One-time paced LLM Wiki bootstrap (`0` tokens if already up to date).',
             '`/cos_sync_wiki` — Refresh only stale/changed module summaries.',
             '`/cos_handoff` — Save current focus, next steps, blockers, and key files into `.cos/wiki/NOW.md`.',
-            '`/cos_resume_web` — List saved browser-extension web AI chats and resume the one you pick.',
+          ],
+        },
+        { t: 'h2', v: 'Downloadable skills (guaranteed / commands)' },
+        {
+          t: 'p',
+          v: 'Some CLIs do not turn MCP prompts into `/` autocomplete commands. Drop these optional `SKILL.md` files into your CLI/IDE skills folder (e.g. `~/.claude/skills/` or `~/.gemini/config/.../skills/`):',
+        },
+        {
+          t: 'list',
+          v: [
+            '**[Download `/cos` SKILL.md](/skills/cos/SKILL.md)** — Checks `.cos/` first (never auto-runs `cos init`), runs status/bootstrap/stale sync, and guides `cos_context`.',
+            '**[Download `/cos-web` SKILL.md](/skills/cos-web/SKILL.md)** — Lists and resumes saved browser-extension web AI chats via `cos_web_chats`.',
           ],
         },
         { t: 'h2', v: 'Resource: cos://sitemap' },

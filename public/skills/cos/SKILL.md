@@ -1,0 +1,17 @@
+---
+name: cos
+description: Smart ContextOS (.cos) assistant — checks sync, updates, wiki bootstrap, and stale modules locally, then answers coding tasks using cos_context.
+---
+
+# ContextOS (`/cos`)
+
+1. **Check `.cos/` first:**
+   - If the active workspace does **not** contain a `.cos/` folder, do **not** run `cos init` automatically. Briefly tell the user: *"ContextOS is not initialized here yet. Run `cos init` in this project folder first, then restart or retry `/cos`."* and stop.
+2. **If `.cos/` exists and `cos_*` MCP tools are connected:**
+   - Call `cos_status` first (or follow the `cos` MCP prompt).
+   - If `update_available` is reported, mention `cos update` in one line.
+   - If `wiki_bootstrap: pending`, read `README.md`, `file-map.md`, and `dependencies.md` via `cos_wiki`, then save concise `architecture.md` and `conventions.md` via `cos_save_wiki_page`.
+   - If stale modules are reported, read each flagged `modules/<slug>.md` via `cos_wiki` and update it via `cos_save_wiki_summary` (<120 words).
+   - If the user included a question or task after `/cos`, call `cos_context` first, use `cos_blast_radius` before editing shared code, and call `cos_handoff` when finishing a real task or stopping on a blocker.
+3. **If `.cos/` exists but `cos_*` MCP tools are not connected:**
+   - Tell the user to run `cos mcp config`, paste the entry into their CLI/IDE's MCP config, and restart the session.
