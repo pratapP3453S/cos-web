@@ -189,8 +189,8 @@ export const CORE_FEATURES = [
   {
     num: '07',
     title: 'Universal AI Context Bridge',
-    body: 'Run cos bridge locally and use the Chrome/Edge extension on ChatGPT, Gemini, and Claude Web with a single-active multi-project switcher and OpenAPI docs.',
-    meta: 'cos bridge · MV3 Extension · /docs · /openapi.json',
+    body: 'Use the Chrome/Edge extension (v0.2.1) across 9 built-in + custom AI sites with Direct (Native), HTTP Bridge, Remote GitHub mode, and safe PR apply.',
+    meta: 'cos bridge · MV3 Extension · vscode.dev · OpenAPI',
   },
   {
     num: '08',
@@ -216,7 +216,7 @@ export const MODES = [
     title: 'Zero Key · Zero Ban Risk',
     points: [
       'Install once globally — auto-activates only where .cos/ exists',
-      '11 local tools: briefing map, blast radius, why, wiki, handoff, verify',
+      '12 local tools + 4 / prompts: map, blast radius, why, wiki, handoff, web chats, verify',
       'Warm in-memory Go engine over stdio JSON-RPC (no raw code bloat)',
       'Auto-adds 5-line AGENTS.md / CLAUDE.md routing block',
     ],

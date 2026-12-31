@@ -20,7 +20,7 @@ export const BRIDGE_GROUP = {
         {
           t: 'list',
           v: [
-            'Download and unzip **`/cos-bridge.zip`** into a permanent folder (e.g. `~/cos-bridge`).',
+            'Download via the link above and unzip into a permanent folder (e.g. `~/cos-bridge`).',
             'Open `chrome://extensions` (or `edge://extensions`), turn on **Developer mode**, click **Load unpacked**, and select that folder.',
             'Click the **ContextOS Bridge** icon in your browser toolbar.',
           ],

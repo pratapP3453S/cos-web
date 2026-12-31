@@ -424,7 +424,7 @@ function ArchitecturePage() {
         <ScreenshotFrame
           src="/screenshots/cos-mcp.png"
           alt="cos mcp inside host editors"
-          caption="Warm in-memory Go MCP server exposing 11 local tools to Antigravity, Claude Code, and Cursor."
+          caption="Warm in-memory Go MCP server exposing 12 local tools + 4 slash prompts to Antigravity, Claude Code, and Cursor."
         />
       </div>
     </div>

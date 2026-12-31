@@ -57,7 +57,8 @@ export const INTRO_GROUP = {
           head: ['Mode', 'Who owns the chat', 'What you get'],
           rows: [
             ['**API Key**', '`cos` interactive CLI', 'Full UI control, stateless requests, grace bar + `Ctrl+E`, `Ctrl+V` images, horizontal sub-chats, `/lanes`, `/commit` modal, `/setting`'],
-            ['**MCP**', 'Antigravity / Claude Code / Cursor', 'Zero API key, global auto-detect across `.cos/` repos, warm stdio server with 11 local tools + `cos://sitemap`'],
+            ['**MCP**', 'Antigravity / Claude Code / Cursor', 'Zero API key, global auto-detect across `.cos/` repos, warm stdio server with 12 local tools + 4 `/` prompts + `cos://sitemap`'],
+            ['**Browser Extension**', 'ChatGPT / Claude / Gemini / 6+ more', 'Direct (Native), HTTP Bridge, or Remote GitHub `.cos` mode with safe PR diff apply and `vscode.dev` shortcut'],
             ['**Local-only**', '`cos` interactive CLI', '100% offline lookups (`where`, `find`, `who calls`, `why`, `status`), Local Context Briefs, safe git commit/push, patch verify'],
           ],
         },
