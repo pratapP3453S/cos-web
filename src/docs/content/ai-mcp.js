@@ -278,12 +278,14 @@ export const MCP_GROUP = {
             {
               label: 'PowerShell (Windows)',
               lang: 'powershell',
-              code: '# Pick the folder for your tool (Antigravity CLI shown; swap path from the table below)\n$base = "$HOME\\.gemini\\antigravity-cli\\skills"\nNew-Item -ItemType Directory -Force "$base\\cos", "$base\\cos-web" | Out-Null\nInvoke-WebRequest -Uri "https://raw.githubusercontent.com/pratapP3453S/contextos/main/skills/cos/SKILL.md" -OutFile "$base\\cos\\SKILL.md"\nInvoke-WebRequest -Uri "https://raw.githubusercontent.com/pratapP3453S/contextos/main/skills/cos-web/SKILL.md" -OutFile "$base\\cos-web\\SKILL.md"',
+              code: '# Pick the folder for your tool (Antigravity CLI shown; swap path from the table below)\n$base = "$HOME\\.gemini\\antigravity-cli\\skills"\nNew-Item -ItemType Directory -Force "$base\\cos", "$base\\cos-web" | Out-Null\nInvoke-WebRequest -Uri "https://raw.githubusercontent.com/pratapP3453S/contextos/main/skills/cos/SKILL.md" -OutFile "$base\\cos\\SKILL.md"\nInvoke-WebRequest -Uri "https://raw.githubusercontent.com/pratapP3453S/contextos/main/skills/cos-web/SKILL.md" -OutFile "$base\\cos-web\\SKILL.md"\nGet-ChildItem "$base\\cos\\SKILL.md", "$base\\cos-web\\SKILL.md" | Select-Object FullName, Length\n',
+              note: 'Press Enter after pasting. Confirm BOTH cos\\SKILL.md and cos-web\\SKILL.md are listed, then restart your CLI/IDE.',
             },
             {
               label: 'Bash (macOS / Linux)',
               lang: 'bash',
-              code: '# Pick the folder for your tool (Claude Code shown; swap path from the table below)\nBASE="$HOME/.claude/skills"\nmkdir -p "$BASE/cos" "$BASE/cos-web"\ncurl -fsSL https://raw.githubusercontent.com/pratapP3453S/contextos/main/skills/cos/SKILL.md -o "$BASE/cos/SKILL.md"\ncurl -fsSL https://raw.githubusercontent.com/pratapP3453S/contextos/main/skills/cos-web/SKILL.md -o "$BASE/cos-web/SKILL.md"',
+              code: '# Pick the folder for your tool (Claude Code shown; swap path from the table below)\nBASE="$HOME/.claude/skills"\nmkdir -p "$BASE/cos" "$BASE/cos-web"\ncurl -fsSL https://raw.githubusercontent.com/pratapP3453S/contextos/main/skills/cos/SKILL.md -o "$BASE/cos/SKILL.md"\ncurl -fsSL https://raw.githubusercontent.com/pratapP3453S/contextos/main/skills/cos-web/SKILL.md -o "$BASE/cos-web/SKILL.md"\nls -la "$BASE/cos/SKILL.md" "$BASE/cos-web/SKILL.md"\n',
+              note: 'Confirm BOTH cos/SKILL.md and cos-web/SKILL.md are listed, then restart your CLI/IDE.',
             },
           ],
         },
