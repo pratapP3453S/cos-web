@@ -4,10 +4,21 @@ import { REPO_URL } from '../data/site.js';
 import ScreenshotFrame from '../components/ScreenshotFrame.jsx';
 import './docs.css';
 
-// Renders inline **bold**, `code`, and [label](https://...) links safely without dangerouslySetInnerHTML.
+const DOWNLOAD_FILE_RE = /\.(md|zip|tar\.gz|sha256|json)$/i;
+
+function isDownloadPath(href) {
+  return href.startsWith('/') && DOWNLOAD_FILE_RE.test(href);
+}
+
+function fileNameFromPath(href) {
+  const clean = href.split(/[?#]/)[0];
+  return clean.slice(clean.lastIndexOf('/') + 1) || undefined;
+}
+
+// Renders inline **bold**, `code`, and [label](url) links (https://, http://, or /local) safely without dangerouslySetInnerHTML.
 function RichText({ text }) {
   const parts = [];
-  const re = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(https?:\/\/[^)\s]+\))/g;
+  const re = /(\*\*[^*]+\*\*|\[[^\]]+\]\((?:https?:\/\/|\/)[^)\s]+\)|`[^`]+`)/g;
   let last = 0;
   let m;
   let idx = 0;
@@ -15,7 +26,11 @@ function RichText({ text }) {
     if (m.index > last) parts.push(text.slice(last, m.index));
     const tok = m[0];
     if (tok.startsWith('**')) {
-      parts.push(<strong key={idx++}>{tok.slice(2, -2)}</strong>);
+      parts.push(
+        <strong key={idx++}>
+          <RichText text={tok.slice(2, -2)} />
+        </strong>
+      );
     } else if (tok.startsWith('`')) {
       parts.push(
         <code key={idx++} className="docs-inline-code">
@@ -23,11 +38,23 @@ function RichText({ text }) {
         </code>
       );
     } else {
-      const lm = tok.match(/^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/);
+      const lm = tok.match(/^\[([^\]]+)\]\(((?:https?:\/\/|\/)[^)\s]+)\)$/);
       if (lm) {
+        const href = lm[2];
+        const isExternal = /^https?:\/\//i.test(href);
+        const forceDownload = isDownloadPath(href);
         parts.push(
-          <a key={idx++} href={lm[2]} target="_blank" rel="noreferrer" style={{ color: 'var(--doc-accent)', textDecoration: 'underline' }}>
-            {lm[1]}
+          <a
+            key={idx++}
+            href={href}
+            className="docs-link"
+            {...(forceDownload
+              ? { download: fileNameFromPath(href) }
+              : isExternal
+                ? { target: '_blank', rel: 'noreferrer' }
+                : {})}
+          >
+            <RichText text={lm[1]} />
           </a>
         );
       } else {
@@ -38,6 +65,31 @@ function RichText({ text }) {
   }
   if (last < text.length) parts.push(text.slice(last));
   return <>{parts}</>;
+}
+
+function docSearchText(d) {
+  const chunks = [d.title, d.summary, d.groupLabel];
+  for (const b of d.blocks || []) {
+    if (typeof b.v === 'string') chunks.push(b.v);
+    else if (Array.isArray(b.v)) chunks.push(...b.v.map(String));
+    if (b.title) chunks.push(b.title);
+    if (Array.isArray(b.head)) chunks.push(...b.head.map(String));
+    if (Array.isArray(b.rows)) {
+      for (const row of b.rows) {
+        if (Array.isArray(row)) chunks.push(...row.map(String));
+      }
+    }
+    if (Array.isArray(b.tabs)) {
+      for (const tab of b.tabs) {
+        if (tab.label) chunks.push(tab.label);
+        if (tab.code) chunks.push(tab.code);
+        if (tab.note) chunks.push(tab.note);
+      }
+    }
+    if (b.alt) chunks.push(b.alt);
+    if (b.caption) chunks.push(b.caption);
+  }
+  return chunks.join(' ').toLowerCase();
 }
 
 function CodeBlock({ lang, code }) {
@@ -108,7 +160,15 @@ export default function DocsLayout({ slug, goHome, goDoc }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [copiedMd, setCopiedMd] = useState(false);
-  const [collapsed, setCollapsed] = useState({});
+  const [openGroups, setOpenGroups] = useState(() => ({
+    [DOC_GROUPS[0].id]: true,
+    ...(doc.groupId !== DOC_GROUPS[0].id ? { [doc.groupId]: true } : {}),
+  }));
+
+  const searchIndex = useMemo(
+    () => ALL_DOCS.map((d) => ({ doc: d, text: docSearchText(d) })),
+    []
+  );
 
   const headings = useMemo(
     () => doc.blocks.filter((b) => b.t === 'h2').map((b) => ({ text: b.v, id: slugify(b.v) })),
@@ -122,15 +182,11 @@ export default function DocsLayout({ slug, goHome, goDoc }) {
   const hits = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return ALL_DOCS.slice(0, 10);
-    return ALL_DOCS.filter((d) => {
-      if (d.title.toLowerCase().includes(q) || d.summary.toLowerCase().includes(q)) return true;
-      return d.blocks.some((b) => {
-        if (typeof b.v === 'string') return b.v.toLowerCase().includes(q);
-        if (Array.isArray(b.v)) return b.v.some((item) => String(item).toLowerCase().includes(q));
-        return false;
-      });
-    });
-  }, [query]);
+    const terms = q.split(/\s+/).filter(Boolean);
+    return searchIndex
+      .filter((entry) => terms.every((t) => entry.text.includes(t)))
+      .map((entry) => entry.doc);
+  }, [query, searchIndex]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -155,7 +211,8 @@ export default function DocsLayout({ slug, goHome, goDoc }) {
 
   useEffect(() => {
     setMobileTocOpen(false);
-  }, [doc.slug]);
+    setOpenGroups((prev) => (prev[doc.groupId] ? prev : { ...prev, [doc.groupId]: true }));
+  }, [doc.slug, doc.groupId]);
 
   const copyMarkdown = () => {
     navigator.clipboard?.writeText(docToMarkdown(doc)).catch(() => {});
@@ -171,7 +228,7 @@ export default function DocsLayout({ slug, goHome, goDoc }) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const toggleGroup = (id) => setCollapsed((c) => ({ ...c, [id]: !c[id] }));
+  const toggleGroup = (id) => setOpenGroups((g) => ({ ...g, [id]: !g[id] }));
 
   return (
     <div className={`docs-shell ${light ? 'light' : ''}`}>
@@ -227,13 +284,14 @@ export default function DocsLayout({ slug, goHome, goDoc }) {
             </a>
           </div>
           {DOC_GROUPS.map((g) => {
-            const isOpen = !collapsed[g.id];
+            const isOpen = !!openGroups[g.id];
             const hasActive = g.id === doc.groupId;
             return (
               <div key={g.id} className="docs-group">
                 <button
                   type="button"
                   className={`docs-group-btn ${hasActive ? 'active' : ''}`}
+                  aria-expanded={isOpen}
                   onClick={() => toggleGroup(g.id)}
                 >
                   <span>{g.label}</span>
@@ -426,6 +484,12 @@ export default function DocsLayout({ slug, goHome, goDoc }) {
               placeholder="Search ContextOS docs…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && hits[0]) {
+                  e.preventDefault();
+                  openPage(hits[0].slug);
+                }
+              }}
             />
             <div className="docs-modal-results">
               {hits.length === 0 ? (

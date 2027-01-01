@@ -348,6 +348,20 @@
   word-break: break-word;
 }
 
+.docs-link {
+  color: var(--doc-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.docs-link:hover {
+  opacity: 0.85;
+}
+
+.docs-link .docs-inline-code {
+  color: var(--doc-accent);
+}
+
 .docs-h2 {
   font-size: 21px;
   font-weight: 600;

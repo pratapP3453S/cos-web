@@ -193,10 +193,18 @@ export const MCP_GROUP = {
           t: 'table',
           head: ['Host', 'Project config', 'Global config (`--global`)'],
           rows: [
-            ['**Antigravity**', '`.agents/mcp_config.json`', '`~/.gemini/antigravity/mcp_config.json`'],
+            ['**Antigravity Desktop**', '`.agents/mcp_config.json`', '`~/.gemini/antigravity/mcp_config.json`'],
+            ['**Antigravity CLI (`agy`)**', '`.agents/mcp_config.json`', '`~/.gemini/antigravity-cli/mcp_config.json`'],
             ['**Claude Code**', '`.mcp.json`', '`~/.claude.json`'],
             ['**Cursor**', '`.cursor/mcp.json`', '`~/.cursor/mcp.json`'],
+            ['**Codex CLI**', '`.codex/config.toml`', '`~/.codex/config.toml`'],
           ],
+        },
+        { t: 'h2', v: 'Native CLI one-liners (alternative)' },
+        {
+          t: 'code',
+          lang: 'bash',
+          v: '# Claude Code\nclaude mcp add cos -- /abs/path/to/cos mcp\n\n# Codex CLI\ncodex mcp add cos -- /abs/path/to/cos mcp',
         },
         { t: 'h2', v: 'Generated entry format' },
         {
@@ -253,13 +261,64 @@ export const MCP_GROUP = {
         { t: 'h2', v: 'Downloadable skills (guaranteed / commands)' },
         {
           t: 'p',
-          v: 'Some CLIs do not turn MCP prompts into `/` autocomplete commands. Drop these optional `SKILL.md` files into your CLI/IDE skills folder (e.g. `~/.claude/skills/` or `~/.gemini/config/.../skills/`):',
+          v: 'Some CLIs do not turn MCP prompts into `/` autocomplete commands. Install these two optional `SKILL.md` files once — restart/reload your CLI or IDE and **`/cos`** + **`/cos-web`** always show up:',
         },
+        { t: 'h3', v: 'Option 1: One-click download' },
         {
           t: 'list',
           v: [
             '**[Download `/cos` SKILL.md](/skills/cos/SKILL.md)** — Checks `.cos/` first (never auto-runs `cos init`), runs status/bootstrap/stale sync, and guides `cos_context`.',
             '**[Download `/cos-web` SKILL.md](/skills/cos-web/SKILL.md)** — Lists and resumes saved browser-extension web AI chats via `cos_web_chats`.',
+          ],
+        },
+        { t: 'h3', v: 'Option 2: One-line install (no manual copy-paste)' },
+        {
+          t: 'tabs',
+          tabs: [
+            {
+              label: 'PowerShell (Windows)',
+              lang: 'powershell',
+              code: '# Pick the folder for your tool (Antigravity CLI shown; swap path from the table below)\n$base = "$HOME\\.gemini\\antigravity-cli\\skills"\nNew-Item -ItemType Directory -Force "$base\\cos", "$base\\cos-web" | Out-Null\nInvoke-WebRequest -Uri "https://raw.githubusercontent.com/pratapP3453S/contextos/main/skills/cos/SKILL.md" -OutFile "$base\\cos\\SKILL.md"\nInvoke-WebRequest -Uri "https://raw.githubusercontent.com/pratapP3453S/contextos/main/skills/cos-web/SKILL.md" -OutFile "$base\\cos-web\\SKILL.md"',
+            },
+            {
+              label: 'Bash (macOS / Linux)',
+              lang: 'bash',
+              code: '# Pick the folder for your tool (Claude Code shown; swap path from the table below)\nBASE="$HOME/.claude/skills"\nmkdir -p "$BASE/cos" "$BASE/cos-web"\ncurl -fsSL https://raw.githubusercontent.com/pratapP3453S/contextos/main/skills/cos/SKILL.md -o "$BASE/cos/SKILL.md"\ncurl -fsSL https://raw.githubusercontent.com/pratapP3453S/contextos/main/skills/cos-web/SKILL.md -o "$BASE/cos-web/SKILL.md"',
+            },
+          ],
+        },
+        { t: 'h3', v: 'Option 3: Let your AI set up both MCP & skills for you' },
+        {
+          t: 'p',
+          v: 'Paste this into Claude Code, Codex, Antigravity (`agy`), or Cursor and let it detect your OS/config paths and install everything safely:',
+        },
+        {
+          t: 'code',
+          lang: 'text',
+          v: 'Set up ContextOS (cos) MCP and both optional skills in your own config folders.\n1. Check `cos --version` (or find the absolute path to `cos`).\n2. Add MCP server "cos" running `cos mcp` (no --repo flag so it auto-detects .cos/) into your exact MCP config file without overwriting other servers.\n3. Download https://raw.githubusercontent.com/pratapP3453S/contextos/main/skills/cos/SKILL.md to <your-skills-dir>/cos/SKILL.md and https://raw.githubusercontent.com/pratapP3453S/contextos/main/skills/cos-web/SKILL.md to <your-skills-dir>/cos-web/SKILL.md.\n4. Print every exact file path you edited or created, and tell me when to restart.',
+        },
+        { t: 'h3', v: 'Where to place SKILL.md files' },
+        {
+          t: 'table',
+          head: ['Tool', 'Skills folder'],
+          rows: [
+            ['**Claude Code**', '`~/.claude/skills/`'],
+            ['**Antigravity CLI (`agy`)**', '`~/.gemini/antigravity-cli/skills/`'],
+            ['**Antigravity Desktop**', '`~/.gemini/antigravity/skills/` (or `~/.gemini/config/.../skills/`)'],
+            ['**Codex CLI**', '`~/.codex/skills/`'],
+            ['**Custom CLI**', 'Any folder your CLI scans for `<name>/SKILL.md`'],
+          ],
+        },
+        { t: 'h2', v: 'Troubleshooting' },
+        {
+          t: 'table',
+          head: ['Problem', 'Why it happens', 'Fix'],
+          rows: [
+            ['`/cos` says **unknown command**', 'Your CLI does not turn MCP prompts into `/` commands, or needs a reload', 'Install the `SKILL.md` files into the exact folder from the table above and restart your CLI/IDE'],
+            ['MCP works in Desktop, not in **`agy` CLI**', 'Windows has separate config folders for Desktop and CLI', 'Check both `~/.gemini/antigravity/mcp_config.json` and `~/.gemini/antigravity-cli/mcp_config.json`'],
+            ['MCP connected but seems unused', 'No `.cos/` in the current repo, or AI skipped calling `cos_context`', 'Run `cos init` in the project root, then start with `/cos`'],
+            ['Invalid JSON / server fails to start', 'Trailing comma, bad path, or old `cos` binary', 'Run `cos mcp config --target all` to verify JSON and confirm `cos` is on `PATH` (use absolute path if needed)'],
+            ['Still stuck?', 'Stale cache or broken config', 'Run `cos doctor` inside your repo and fully restart your editor/CLI'],
           ],
         },
         { t: 'h2', v: 'Resource: cos://sitemap' },
