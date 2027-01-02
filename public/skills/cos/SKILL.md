@@ -13,6 +13,7 @@ description: Smart ContextOS (.cos) assistant — checks sync, updates, wiki boo
    - If `wiki_bootstrap: pending`, read `README.md`, `file-map.md`, and `dependencies.md` via `cos_wiki`, then save concise `architecture.md` and `conventions.md` via `cos_save_wiki_page`.
    - If stale modules are reported, read each flagged `modules/<slug>.md` via `cos_wiki` and update it via `cos_save_wiki_summary` (<120 words).
    - If the user included a question or task after `/cos`, call `cos_context` first, use `cos_blast_radius` before editing shared code, and call `cos_handoff` when finishing a real task or stopping on a blocker.
+   - **Conditional helpers (0 tokens):** if the user pasted an error/stack trace, run `cos debug "<error>"` first and reason from its output; if asked to review a diff / check before push, run `cos review` first and reason from its output. Skip both for normal feature work.
    - **Keep `.cos/` silent (like `.git/`):** do not mention internal `.cos/` file updates, wiki refreshes, or ask the user to review `.cos/*.md` files in your response. Only surface user-facing announcements (such as a new `cos` version via `cos update`, missing `.cos/` → `cos init`, or a sync/error that needs the user's action).
 3. **If `.cos/` exists but `cos_*` MCP tools are not connected:**
    - Tell the user to run `cos mcp config`, paste the entry into their CLI/IDE's MCP config, and restart the session.

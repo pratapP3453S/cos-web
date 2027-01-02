@@ -272,6 +272,11 @@ export const MCP_GROUP = {
           t: 'p',
           v: 'Want **`/cos`** and **`/cos-web`** to always show up? Add 2 tiny files once, then restart your CLI. Pick **one** option below.',
         },
+        { t: 'h3', v: 'Option 0: One command (easiest, offline)' },
+        { t: 'p', v: 'Installs both built-in skills into every AI tool folder it finds on your PC:' },
+        { t: 'code', lang: 'bash', v: 'cos skill install --global' },
+        { t: 'p', v: 'Custom folder? Pass `--dir`:' },
+        { t: 'code', lang: 'bash', v: 'cos skill install --dir /path/to/your/skills' },
         { t: 'h3', v: 'Option 1: Click to download' },
         {
           t: 'list',
