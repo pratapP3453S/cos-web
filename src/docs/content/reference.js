@@ -63,6 +63,7 @@ export const REFERENCE_GROUP = {
             ['`cos blast-radius <target> [--depth N] [--json]`', 'Upstream callers and related tests'],
             ['`cos debug <error|-> [--json]`', 'Map an error or stack trace to files, callers, recent commits, and `[AVOID]` lessons (0 AI tokens)'],
             ['`cos review [--staged] [--base <ref>] [--json]`', 'Pre-PR check of changed files against blast radius, tests, and `[AVOID]` decisions (0 AI tokens)'],
+            ['`cos pr-summary [--staged] [--base <ref>] [--out <file>] [--json]`', 'Ready-to-paste Markdown PR description from git diff, blast radius, and `[AVOID]` checks (alias: `pr`, 0 AI tokens)'],
             ['`cos why <target> [--summarize] [--json]`', 'Commit history, blame, intent notes, ADRs'],
             ['`cos commit [-m] [--intent] [--yes] [--no-ai]`', 'Smart commit (uses pending intents, secret filter, no auto-push)'],
             ['`cos push`', 'Smart commit if dirty, then `git push -u origin <branch>`'],

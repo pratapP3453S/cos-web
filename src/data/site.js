@@ -1,6 +1,6 @@
 export const REPO_URL = 'https://github.com/pratapP3453S/contextos';
 export const REPO_SLUG = 'pratapP3453S/contextos';
-export const LATEST_VERSION = 'v0.1.17'; // Fallback tag if GitHub API is rate-limited; Install page auto-checks latest.
+export const LATEST_VERSION = 'v0.1.18'; // Fallback tag if GitHub API is rate-limited; Install page auto-checks latest.
 export const EXTENSION_ZIP_URL = 'https://github.com/pratapP3453S/cos-extensions/releases/latest/download/cos-bridge.zip';
 export const OPENAPI_URL = '/openapi.json';
 

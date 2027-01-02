@@ -11,5 +11,5 @@ description: List and resume a saved ContextOS browser-extension web AI chat (Ch
    - Call `cos_web_chats` with no arguments to list saved browser-extension chats from `.cos/index.db`.
    - Show the numbered list (`source`, `topic`, `timestamp`, `file count`) and ask the user which chat they want to resume.
    - Once the user picks one, call `cos_web_chats` with that `session_id` and continue seamlessly from its active files, symbols, and topic.
-3. **If `cos_web_chats` is not available:**
-   - Tell the user to upgrade (`cos update` to `v0.1.14+`) and restart their MCP session.
+3. **If `cos_web_chats` is not available (CLI fallback):**
+   - Run `cos web-chats` to list saved browser-extension chats, ask the user which one to resume, then run `cos web-chats "<session-id>"` to load its topic, active files, and symbols. If `cos web-chats` is missing, tell the user to run `cos update` (`v0.1.17+`).

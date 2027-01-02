@@ -283,6 +283,7 @@ export const MCP_GROUP = {
           v: [
             '**[Download `/cos` SKILL.md](/skills/cos/SKILL.md)** — Put inside `<your-skills-folder>/cos/SKILL.md`.',
             '**[Download `/cos-web` SKILL.md](/skills/cos-web/SKILL.md)** — Put inside `<your-skills-folder>/cos-web/SKILL.md`.',
+            '**[Download `/cos-orchestrator` SKILL.md](/skills/cos-orchestrator/SKILL.md)** — Put inside `<your-skills-folder>/cos-orchestrator/SKILL.md` (opt-in `auto|low|medium|high` effort guide).',
           ],
         },
         { t: 'h3', v: 'Option 2: Copy-paste one step at a time (Windows PowerShell)' },
