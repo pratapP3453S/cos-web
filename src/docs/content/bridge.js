@@ -92,6 +92,8 @@ export const BRIDGE_GROUP = {
             ['`POST`', '`/v1/why`', 'Bearer', 'Recent commits, ADRs, intents, and rejected lessons for a file'],
             ['`POST`', '`/v1/search`', 'Bearer', 'Search symbols (FTS5 + prefix) and memory notes'],
             ['`POST`', '`/v1/verify`', 'Bearer', 'In-memory diff verification (syntax, imports, typecheck, doc links)'],
+            ['`GET`', '`/v1/web-chats`', 'Bearer', 'List saved browser-extension chats or fetch one by `?session_id=`'],
+            ['`POST`', '`/v1/handoff`', 'Bearer', 'Save or clear the shared session handoff (`.cos/wiki/NOW.md`)'],
           ],
         },
         { t: 'h2', v: 'Example: POST /v1/context' },
